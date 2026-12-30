@@ -29,3 +29,27 @@ function Math(equation)
   equation.text = equation.text:gsub('\\tag{(%d+)}', '\\qquad (%1)')
   return equation
 end
+
+-- GitHub displays the SVG in the README. Pages uses it as a print and no-script fallback.
+local function readFigure(path)
+  local file = assert(io.open(path, 'r'))
+  local content = file:read('*a')
+  file:close()
+  return content
+end
+
+function Figure(fig)
+  local image = fig.content[1].content[1]
+  if image.t == 'Image' and image.src == 'docs/species-correlations.svg' then
+    local interactive = readFigure('docs/species-correlations.html')
+    local fallback = '<div class="pp-static">' .. readFigure(image.src) .. '</div>'
+    return pandoc.RawBlock('html', interactive .. fallback)
+  end
+end
+
+function Para(para)
+  local link = para.content[1]
+  if #para.content == 1 and link.t == 'Link' and link.title == 'Interactive occupancy figure' then
+    return {}
+  end
+end

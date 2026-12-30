@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="525" viewBox="0 0 1200 525" role="img" aria-labelledby="occ-title occ-description">
+  <title id="occ-title">Residual correlation and co-occurrence of two species</title>
+  <desc id="occ-description">Both species have occupancy probability 0.5. At residual correlations of minus 0.8, zero and 0.8, the probability of joint occupancy is 10.2%, 25% and 39.8%, respectively.</desc>
+  <defs>
+    <radialGradient id="occ-fill">
+      <stop stop-color="#127269" stop-opacity=".78"/>
+      <stop offset=".25" stop-color="#127269" stop-opacity=".61"/>
+      <stop offset=".5" stop-color="#127269" stop-opacity=".25"/>
+      <stop offset=".75" stop-color="#127269" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#127269" stop-opacity="0"/>
+    </radialGradient>
+    <g id="occ-density">
+      <circle r="3" fill="url(#occ-fill)"/>
+      <g fill="none" stroke="#0a655d" stroke-width=".019">
+        <circle r=".5" opacity=".78"/>
+        <circle r="1" opacity=".68"/>
+        <circle r="1.5" opacity=".55"/>
+        <circle r="2" opacity=".44"/>
+        <circle r="2.5" opacity=".32"/>
+      </g>
+    </g>
+    <g id="occ-grid">
+      <rect x="-166" y="-166" width="332" height="332" fill="#f0f3f1"/>
+      <rect x="0" y="-166" width="166" height="166" fill="#dcefe9"/>
+    </g>
+    <g id="occ-axes">
+      <path d="M-166 0H166M0 -166V166" stroke="#183e41" stroke-width="1.4" stroke-opacity=".8"/>
+      <g font-size="17" fill="#415d60">
+        <text x="-83" y="188">−2</text><text y="188">0</text><text x="83" y="188">2</text>
+        <text x="-182" y="-77">2</text><text x="-182" y="6">0</text><text x="-182" y="89">−2</text>
+      </g>
+      <g font-size="18">
+        <text x="-83" y="-138">B only</text><text x="83" y="-138" font-weight="bold" fill="#075b54">Both present</text>
+        <text x="-83" y="120">Both absent</text><text x="83" y="120">A only</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="1200" height="525" rx="14" fill="#fcfcfa"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#173c40">
+    <text transform="translate(25 222) rotate(-90)" font-size="20">Species B latent value</text>
+    <text x="610" y="444" font-size="20">Species A latent value</text>
+    <g transform="translate(236 222)">
+      <text y="-186" font-size="25" font-weight="bold">ρ = −0.8</text>
+      <use xlink:href="#occ-grid"/>
+      <use xlink:href="#occ-density" transform="rotate(-45) scale(18.559364 55.678093)"/>
+      <use xlink:href="#occ-axes"/>
+      <g font-size="24" font-weight="bold">
+        <text x="-83" y="-110">39.8%</text><text x="83" y="-110" fill="#075b54">10.2%</text>
+        <text x="-83" y="149">10.2%</text><text x="83" y="149">39.8%</text>
+      </g>
+      <path d="M-166 244H166" stroke="#b6cec8" stroke-width="1.5"/>
+      <text y="278" font-size="18">Occupancy correlation <tspan font-weight="bold">−0.59</tspan></text>
+    </g>
+    <g transform="translate(616 222)">
+      <text y="-186" font-size="25" font-weight="bold">ρ = 0</text>
+      <use xlink:href="#occ-grid"/>
+      <use xlink:href="#occ-density" transform="rotate(-45) scale(41.500000 41.500000)"/>
+      <use xlink:href="#occ-axes"/>
+      <g font-size="24" font-weight="bold">
+        <text x="-83" y="-110">25.0%</text><text x="83" y="-110" fill="#075b54">25.0%</text>
+        <text x="-83" y="149">25.0%</text><text x="83" y="149">25.0%</text>
+      </g>
+      <path d="M-166 244H166" stroke="#b6cec8" stroke-width="1.5"/>
+      <text y="278" font-size="18">Occupancy correlation <tspan font-weight="bold">0.00</tspan></text>
+    </g>
+    <g transform="translate(996 222)">
+      <text y="-186" font-size="25" font-weight="bold">ρ = 0.8</text>
+      <use xlink:href="#occ-grid"/>
+      <use xlink:href="#occ-density" transform="rotate(-45) scale(55.678093 18.559364)"/>
+      <use xlink:href="#occ-axes"/>
+      <g font-size="24" font-weight="bold">
+        <text x="-83" y="-110">10.2%</text><text x="83" y="-110" fill="#075b54">39.8%</text>
+        <text x="-83" y="149">39.8%</text><text x="83" y="149">10.2%</text>
+      </g>
+      <path d="M-166 244H166" stroke="#b6cec8" stroke-width="1.5"/>
+      <text y="278" font-size="18">Occupancy correlation <tspan font-weight="bold">0.59</tspan></text>
+    </g>
+  </g>
+</svg>

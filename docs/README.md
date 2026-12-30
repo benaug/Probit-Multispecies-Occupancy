@@ -12,6 +12,12 @@ pandoc lua docs/build.lua
 
 Open `docs/_site/index.html` in a browser and follow the technical links to the companion. Rerun the command and refresh the browser after editing. Both pages include their styles and MathML equations. The build does not run any R code. Git ignores the generated directory.
 
+## Species correlations
+
+GitHub displays [the static figure](species-correlations.svg) from the root README. The [Pages filter](pages.lua) replaces that image with the [interactive figure](species-correlations.html) at build time and embeds the SVG for printing and browsers without JavaScript. Keep the image on its own line and the link title as `Interactive occupancy figure`. The build includes both versions in the main HTML page.
+
+Both figures use the bivariate normal distribution with unit marginal variances. The interactive figure integrates the bivariate normal density over the four occupancy regions. For zero probit means, the probability of joint occupancy is $1/4+\arcsin(\rho)/(2\pi)$, which gives the three sets of quadrant probabilities in the SVG.
+
 ## Publishing
 
 When ready to publish, select **Settings → Pages → Build and deployment → Source → GitHub Actions** in the repository. The [workflow](../.github/workflows/pages.yml) runs on changes to the documentation on `main`. After the workflow is on GitHub, you can also run **Actions → Publish documentation → Run workflow** on `main`.

@@ -86,6 +86,18 @@ where $p_{ij}$ is the probability of detection on one visit given presence, $\ma
 
 For example, a positive residual correlation between two forest species indicates that they occur together more often than expected given their estimated occupancy probabilities. If both species select mature forest and we only measured the proportion of forest cover, variation in forest age among sites could produce this association. Thus, the correlation alone provides insufficient evidence of a species interaction.
 
+### Residual correlation and co-occurrence
+
+Suppose each of two species has a probability of occupancy of 0.5 at a site. If the species occur independently, the probability that both are present is 0.25. If the residual correlation is −0.8 or 0.8, the probability that both are present is approximately 0.10 or 0.40, respectively.
+
+![For residual correlations of −0.8, 0 and 0.8, the probabilities that both species are present are 10.2%, 25.0% and 39.8%, respectively.](docs/species-correlations.svg)
+
+[Explore the effects of the probit means and residual correlation](https://benaug.github.io/Probit-Multispecies-Occupancy/#residual-correlation-and-co-occurrence "Interactive occupancy figure")
+
+The vertical and horizontal lines at zero divide the joint normal distribution into the four possible occupancy states. Both species are present when both latent values are positive (upper right). As the residual correlation increases, both joint presence and joint absence become more likely. The marginal occupancy probabilities remain unchanged.
+
+The residual correlation $R_{ik}$ describes the association between the latent variables for species $i$ and $k$. The correlation between the binary occupancy states also depends on the probit means. For example, when both means are zero and the residual correlation is 0.8, the correlation between the occupancy states is approximately 0.59.
+
 ### Prior distributions
 
 We assign independent normal priors with mean 0 and standard deviations of 1 for intercepts and 2 for covariate effects. We use a [proper prior on each occupancy intercept](Model-and-sampler.md#a-separate-issue-with-the-prior) because, with imperfect detection, even a species present at every site could have gone undetected at some of them. Thus, the likelihood approaches a positive limit as the intercept increases without bound, and an unbounded flat prior on the intercept yields an improper posterior.
