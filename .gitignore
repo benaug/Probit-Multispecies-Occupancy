@@ -1,0 +1,39 @@
+# Local R sessions and compiled files
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.RData
+*.rds
+*.log
+*.o
+*.so
+*.dll
+*.exe
+/Rplots.pdf
+
+# Local notes, generated previews and previous implementations
+/AGENTS.md
+/MSOcc-review-for-Claude.md
+/README.html
+/Old files/
+
+# Keep study scripts, inputs and outputs local. Share only these verification files.
+/Testing/*
+!/Testing/Algorithm checks/
+/Testing/Algorithm checks/*
+!/Testing/Algorithm checks/README.md
+!/Testing/Algorithm checks/check B samplers.R
+!/Testing/Algorithm checks/check collapsed.R
+!/Testing/Algorithm checks/check combined.R
+!/Testing/Algorithm checks/check data.R
+!/Testing/Algorithm checks/check defaults.R
+!/Testing/Algorithm checks/check density cache.R
+!/Testing/Algorithm checks/check directional.R
+!/Testing/Algorithm checks/check interweaving.R
+!/Testing/Algorithm checks/check models.R
+!/Testing/Algorithm checks/check rescaling.R
+!/Testing/Algorithm checks/check scaled inverse.R
+!/Testing/Algorithm checks/check species covariance.R
+!/Testing/Algorithm checks/check w samplers.R
+!/Testing/Algorithm checks/separate samplers.R
