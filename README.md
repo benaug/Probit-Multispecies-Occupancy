@@ -55,25 +55,25 @@ Continue at `#Build the model` in the [fitting example](Model-and-sampler.md#fit
 Let $i=1,\ldots,S$ index species and $j=1,\ldots,J$ index sites. We model the occupancy state $z_{ij}$ of species $i$ at site $j$ as
 
 $$
-z_{ij} = \mathrm{I}(\boldsymbol{\beta}_i^{\mathsf T}\mathbf{x}_j + e_{ij}>0), \tag{1}
+z_{ij} = \mathrm{I}(\boldsymbol\beta_i^{\mathsf T}\mathbf x_j + e_{ij}>0), \tag{1}
 $$
 
-where $\mathrm{I}$ is an indicator function, $\mathbf{x}_j$ is the vector of site covariates including a 1 for the intercept, $\boldsymbol{\beta}_i$ is the corresponding vector of regression coefficients and $e_{ij}$ is a residual on the probit scale. A value of $z_{ij}=1$ indicates the species is present. We assume the vectors of residuals are independent among sites and
+where $\mathrm{I}$ is an indicator function, $\mathbf x_j$ is the vector of site covariates including a 1 for the intercept, $\boldsymbol\beta_i$ is the corresponding vector of regression coefficients and $e_{ij}$ is a residual on the probit scale. A value of $z_{ij}=1$ indicates the species is present. We assume the vectors of residuals are independent among sites and
 
 $$
-\mathbf{e}_j \sim \mathrm{Normal}_S(\mathbf{0},\mathbf{R}), \tag{2}
+\mathbf e_j \sim \mathrm{Normal}_S(\mathbf{0},\mathbf{R}), \tag{2}
 $$
 
-where $\mathbf{e}_j$ contains the residuals for the $S$ species at site $j$, $\mathbf{0}$ is a vector of zeros and $\mathbf{R}$ is the residual correlation matrix. Because each residual has variance 1, the probability of occupancy is $\psi_{ij}=\Phi(\boldsymbol{\beta}_i^{\mathsf T}\mathbf{x}_j)$, where $\Phi$ is the standard normal cumulative distribution function.
+where $\mathbf e_j$ contains the residuals for the $S$ species at site $j$, $\mathbf{0}$ is a vector of zeros and $\mathbf{R}$ is the residual correlation matrix. Because each residual has variance 1, the probability of occupancy is $\psi_{ij}=\Phi(\boldsymbol\beta_i^{\mathsf T}\mathbf x_j)$, where $\Phi$ is the standard normal cumulative distribution function.
 
 For $K_j$ conditionally independent visits with the same probability of detection, we model the number of visits on which species $i$ was detected as
 
 $$
 y_{ij}\mid z_{ij} \sim \mathrm{Binomial}(K_j,z_{ij}p_{ij}), \qquad
-p_{ij}=\Phi(\boldsymbol{\alpha}_i^{\mathsf T}\mathbf{v}_j), \tag{3}
+p_{ij}=\Phi(\boldsymbol\alpha_i^{\mathsf T}\mathbf v_j), \tag{3}
 $$
 
-where $p_{ij}$ is the probability of detection on one visit given presence, $\mathbf{v}_j$ is the vector of detection covariates including a 1 for the intercept and $\boldsymbol{\alpha}_i$ contains their coefficients. The example uses a probit link for both processes. A logit link is also available for detection.
+where $p_{ij}$ is the probability of detection on one visit given presence, $\mathbf v_j$ is the vector of detection covariates including a 1 for the intercept and $\boldsymbol\alpha_i$ contains their coefficients. The example uses a probit link for both processes. A logit link is also available for detection.
 
 ### Interpreting the samples
 
@@ -99,10 +99,10 @@ We use the covariance prior of [Huang and Wand (2013)](https://www.matt-p-wand.n
 Following Dorazio et al. (2025), we multiply the quantity inside the indicator function in Eq. 1 by a positive, species-specific residual standard deviation $\sigma_i$. The expanded latent variable is
 
 $$
-w_{ij}=\sigma_i\left(\boldsymbol{\beta}_i^{\mathsf T}\mathbf{x}_j+e_{ij}\right). \tag{4}
+w_{ij}=\sigma_i\left(\boldsymbol\beta_i^{\mathsf T}\mathbf x_j+e_{ij}\right). \tag{4}
 $$
 
-Multiplying by $\sigma_i$ changes the variance of $w_{ij}$ but leaves its sign, and thus $z_{ij}$, unchanged. This allows us to sample an unrestricted residual covariance matrix $\boldsymbol{\Sigma}$ and recover $\mathbf{R}$ by dividing each covariance by the product of the corresponding standard deviations. Similarly, row $i$ of the expanded coefficient matrix $\mathbf{B}$ is $\sigma_i\boldsymbol{\beta}_i^{\mathsf T}$, so we divide this row by $\sigma_i$ to obtain `beta.derived`.
+Multiplying by $\sigma_i$ changes the variance of $w_{ij}$ but leaves its sign, and thus $z_{ij}$, unchanged. This allows us to sample an unrestricted residual covariance matrix $\boldsymbol{\Sigma}$ and recover $\mathbf{R}$ by dividing each covariance by the product of the corresponding standard deviations. Similarly, row $i$ of the expanded coefficient matrix $\mathbf{B}$ is $\sigma_i\boldsymbol\beta_i^{\mathsf T}$, so we divide this row by $\sigma_i$ to obtain `beta.derived`.
 
 The following seven steps comprise one MCMC iteration with the [test script](testscript%20Probit%20MSOcc.R) defaults. We compare these updates with those in the [corrected R code of Dorazio et al.](https://github.com/RobertDorazio/MultispeciesOccupancy/blob/d4ed282c85ef04e4670bdb8132c86cfddd9616d6/src/R/MultispeciesOccModel_correctedMCMC.R#L191-L330).
 
@@ -110,7 +110,7 @@ The following seven steps comprise one MCMC iteration with the [test script](tes
 
 When few sites have repeat detections, we may have difficulty distinguishing a common species with low detection probability from a rare species with higher detection probability. For example, if we currently classify most sites without detections as unoccupied, these occupancy states provide little support for an increase in occupancy even if we decrease detection probability.
 
-We therefore integrate out the latent values and occupancy states of species $i$ at all sites, conditional on the other species’ latent values. We refer to the following two proposals as collapsed proposals. We first propose its occupancy and detection coefficients, $\boldsymbol{\beta}_i$ and $\boldsymbol{\alpha}_i$, jointly. We then propose the slopes relating its expanded residuals to those of the other species, holding the conditional variance fixed. We make a separate Metropolis–Hastings decision for each proposal. This allows the correlations to change without conditioning on which sites we currently consider occupied by species $i$.
+We therefore integrate out the latent values and occupancy states of species $i$ at all sites, conditional on the other species’ latent values. We refer to the following two proposals as collapsed proposals. We first propose its occupancy and detection coefficients, $\boldsymbol\beta_i$ and $\boldsymbol\alpha_i$, jointly. We then propose the slopes relating its expanded residuals to those of the other species, holding the conditional variance fixed. We make a separate Metropolis–Hastings decision for each proposal. This allows the correlations to change without conditioning on which sites we currently consider occupied by species $i$.
 
 At each site we then draw $z_{ij}$ if the species was undetected and set $z_{ij}=1$ otherwise. In either case we immediately draw $w_{ij}$ from the corresponding univariate truncated normal distribution, even if we rejected both proposals. Dorazio et al. update the coefficients separately and use the same set of latent values to update all the occupancy states at a site. In our sampler, the next species conditions on the new latent values of species $i$. We illustrate [why this matters](#why-does-the-order-of-the-occupancy-updates-matter) below.
 
@@ -122,7 +122,7 @@ We supplement the univariate draws in step 1 with [draws along the leading princ
 
 ### 3. Draw the expanded occupancy coefficients
 
-Dorazio et al. draw all the elements of $\mathbf{B}$ jointly under a flat prior on the expanded coefficients. We retain a joint normal draw, but our proper priors apply to the identifiable coefficients $\boldsymbol{\beta}_i$. To reduce computation, we rotate the scaled occupancy design matrix once before running the chain. For example, with five species and three occupancy coefficients per species, we can draw three independent sets of five transformed coefficients and transform them back. This requires factoring three $5 \times 5$ matrices in place of one $15 \times 15$ matrix.
+Dorazio et al. draw all the elements of $\mathbf{B}$ jointly under a flat prior on the expanded coefficients. We retain a joint normal draw, but our proper priors apply to the identifiable coefficients $\boldsymbol\beta_i$. To reduce computation, we rotate the scaled occupancy design matrix once before running the chain. For example, with five species and three occupancy coefficients per species, we can draw three independent sets of five transformed coefficients and transform them back. This requires factoring three $5 \times 5$ matrices in place of one $15 \times 15$ matrix.
 
 ### 4. Update the residual covariance matrix one species at a time
 
@@ -140,7 +140,7 @@ We therefore [redraw the standard deviations and auxiliary variables jointly](Mo
 
 As in Dorazio et al., we update the covariance matrix conditional on the latent values in step 4. However, when the latent values and correlations are strongly dependent, both may mix slowly.
 
-We therefore add an [interweaving update](Model-and-sampler.md#interweaving). For each species, we make five random-walk proposals for the conditional regression slopes. In step 1 we integrated over that species’ latent values. Here, we move them with the proposed slopes at every site, keeping the conditional residuals and $\boldsymbol{\beta}_i$ fixed. Thus, the correlations can change without changing the marginal occupancy probabilities. We reject any proposal that makes a detected species absent.
+We therefore add an [interweaving update](Model-and-sampler.md#interweaving). For each species, we make five random-walk proposals for the conditional regression slopes. In step 1 we integrated over that species’ latent values. Here, we move them with the proposed slopes at every site, keeping the conditional residuals and $\boldsymbol\beta_i$ fixed. Thus, the correlations can change without changing the marginal occupancy probabilities. We reject any proposal that makes a detected species absent.
 
 ### 7. Draw the detection coefficients given the updated occupancy states
 

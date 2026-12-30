@@ -375,17 +375,17 @@ The diagonal random walk uses independent increments with variance $s^2v/C_{kk}$
 **Collapsed slope proposal.** The default sampler makes one MH proposal for the slopes after the joint coefficient decision in step 1. The proposal uses the same conditional regression and diagonal scaling as interweaving. It integrates over $w_i$ at every site. For fixed detection coefficients let $q_j$ be the probability of no detections given presence and $\psi_j(b)$ the conditional occupancy probability given the other species. The log likelihood $\ell(b)$ sums $\log\psi_j(b)$ at detected sites and $\log(1-\psi_j(b)+\psi_j(b)q_j)$ at undetected sites. Detection terms at detected sites cancel. The log MH ratio under the Huang–Wand prior is
 
 $$
-\ell(b^*)-\ell(b)-\frac{2}{v}\sum_{k\ne i} a_k\left[(b_k^*)^2-b_k^2\right].
+\ell(b^\ast)-\ell(b)-\frac{2}{v}\sum_{k\ne i} a_k\left[(b_k^\ast)^2-b_k^2\right].
 $$
 
 After both decisions, draw the focal species' latent values once using the retained coefficients and covariance. The next species conditions on these draws. The later interweaving sweep has its own tuning and can be disabled with `interweave="none"`.
 
-**Joint slope and variance option.** A positive `slope.v.scale` adds a random walk in $\log v$ to this same proposal. Keep $C$, $\beta_i$ and $\alpha_i$ fixed. Draw $\delta \sim N(0,s_v^2)$ with fixed SD $s_v$ and set $v^*=v\exp(\delta)$. For the slope increments use variance $s_b^2\sqrt{vv^*}/C_{kk}$ in both directions. The sampler tunes only $s_b$ during adaptation using the joint acceptance decision.
+**Joint slope and variance option.** A positive `slope.v.scale` adds a random walk in $\log v$ to this same proposal. Keep $C$, $\beta_i$ and $\alpha_i$ fixed. Draw $\delta \sim N(0,s_v^2)$ with fixed SD $s_v$ and set $v^\ast=v\exp(\delta)$. For the slope increments use variance $s_b^2\sqrt{vv^\ast}/C_{kk}$ in both directions. The sampler tunes only $s_b$ during adaptation using the joint acceptance decision.
 
 With $H(b)=a_i+\sum_{k\ne i}a_k b_k^2$, the log MH ratio becomes
 
 $$
-\ell(b^*,v^*)-\ell(b,v)-S\delta-2\left[\frac{H(b^*)}{v^*}-\frac{H(b)}{v}\right].
+\ell(b^\ast,v^\ast)-\ell(b,v)-S\delta-2\left[\frac{H(b^\ast)}{v^\ast}-\frac{H(b)}{v}\right].
 $$
 
 The determinant of $\Sigma$ is $v|C|$. The log variance Jacobian changes the coefficient of $\delta$ from $-(S+1)$ to $-S$. Use the retained conditional SD when redrawing the species' latent values. Setting `slope.v.scale=0` leaves the conditional variance fixed during this proposal.
